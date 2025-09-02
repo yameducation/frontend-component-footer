@@ -19,7 +19,7 @@ import { ensureConfig } from '@edx/frontend-platform';
 import { AppContext } from '@edx/frontend-platform/react';
 import messages from './Footer.messages';
 import LanguageSelector from './LanguageSelector';
-ensureConfig(['LMS_BASE_URL', 'LOGO_TRADEMARK_URL'], 'Footer component');
+ensureConfig(['LMS_BASE_URL', 'LOGO_TRADEMARK_URL', 'FOOTER_BG_COLOR', 'PLATFORM_NAME'], 'Footer component');
 var EVENT_NAMES = {
   FOOTER_LINK: 'edx.bi.footer.link'
 };
@@ -54,8 +54,12 @@ var SiteFooter = /*#__PURE__*/function (_React$Component) {
         intl = _this$props.intl;
       var showLanguageSelector = supportedLanguages.length > 0 && onLanguageSelected;
       var config = this.context.config;
+      var footerStyle = {
+        backgroundColor: config.FOOTER_BG_COLOR || '#111827'
+      };
       return /*#__PURE__*/React.createElement("footer", {
-        className: "footer"
+        className: "footer",
+        style: footerStyle
       }, /*#__PURE__*/React.createElement("div", {
         className: "footer-logo-container"
       }, /*#__PURE__*/React.createElement("div", {
@@ -69,7 +73,7 @@ var SiteFooter = /*#__PURE__*/function (_React$Component) {
         className: "footer-img-logo"
       }))), /*#__PURE__*/React.createElement("span", {
         className: "copyrights"
-      }, /*#__PURE__*/React.createElement("p", null, "\xA9 Copyright \xA9 2023 Yam Education, Inc. All Rights Reserved."))), /*#__PURE__*/React.createElement("div", {
+      }, /*#__PURE__*/React.createElement("p", null, "\xA9 Copyright \xA9 ", new Date().getFullYear(), " ", config.PLATFORM_NAME, ", Inc. All Rights Reserved."))), /*#__PURE__*/React.createElement("div", {
         className: "footer-links"
       }, /*#__PURE__*/React.createElement("li", {
         className: "footer-nav-link"

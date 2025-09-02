@@ -11,6 +11,8 @@ import LanguageSelector from './LanguageSelector';
 ensureConfig([
   'LMS_BASE_URL',
   'LOGO_TRADEMARK_URL',
+  'FOOTER_BG_COLOR',
+  'PLATFORM_NAME',
 ], 'Footer component');
 
 const EVENT_NAMES = {
@@ -42,9 +44,13 @@ class SiteFooter extends React.Component {
     } = this.props;
     const showLanguageSelector = supportedLanguages.length > 0 && onLanguageSelected;
     const { config } = this.context;
+ 
+    const footerStyle = {
+      backgroundColor: config.FOOTER_BG_COLOR || '#111827',
+    };
 
     return (
-       <footer className="footer">
+       <footer className="footer" style={footerStyle}>
 	   <div className="footer-logo-container">
   		<div className="footer-logo">
     		  <a href={config.LMS_BASE_URL} className="footer-logo-link">
@@ -56,7 +62,7 @@ class SiteFooter extends React.Component {
     		 </a>
   		</div>
   		<span className="copyrights">
-                  <p>© Copyright © 2023 Yam Education, Inc. All Rights Reserved.</p>
+                  <p>© Copyright © {new Date().getFullYear()} {config.PLATFORM_NAME}, Inc. All Rights Reserved.</p>
   		</span>
 	  </div>
 	  <div className="footer-links">
